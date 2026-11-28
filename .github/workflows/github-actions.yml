@@ -1,0 +1,26 @@
+name: Deploy Front End
+
+on:
+  push:
+    branches:
+      - master
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout Repository
+      uses: actions/checkout@v4
+
+    - name: deploy via SFTP (Prod)
+      uses: wlixcc/SFTP-Deploy-Action@v1.2.4
+      with:
+          username: sftpstridewars
+          server: 51.77.156.24
+          password: ${{ secrets.SFTPPASSWORD }}
+          local_path: ./src/*
+          remote_path: /sites/secretsanta
+          sftpArgs: -o ConnectTimeout=5
+          sftp_only: true
+        
