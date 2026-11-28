@@ -1,4 +1,4 @@
-# Secret Santa Treasure Hunt Fun
+# Secret Santa Treasure Hunt
 
 
 Open `index.html` in a browser. No installation or build is needed.
