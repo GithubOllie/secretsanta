@@ -7,7 +7,8 @@
 
   function toSafeHttpUrl(rawValue, baseUrl) {
     try {
-      const url = new URL(rawValue, baseUrl);
+      if (!/^[a-z][a-z\d+.-]*:/i.test(rawValue)) return null;
+      const url = new URL(rawValue);
       return url.protocol === 'http:' || url.protocol === 'https:' ? url.href : null;
     } catch {
       return null;
@@ -88,10 +89,11 @@
       scanButton.textContent = 'Scan QR';
       scanButton.disabled = false;
       cameraStatus.textContent = '';
+      scanButton.focus();
     };
 
-    const scanFrames = async () => {
-      if (!stream || cameraOverlay.hidden || (!detector && !decoder)) return;
+    const scanFrames = async (attempt) => {
+      if (attempt !== cameraAttempt || !stream || cameraOverlay.hidden || (!detector && !decoder)) return;
       try {
         let rawValue;
         if (detector) {
@@ -104,9 +106,9 @@
           rawValue = decoder(frameContext.getImageData(0, 0, frameCanvas.width, frameCanvas.height).data, frameCanvas.width, frameCanvas.height, { inversionAttempts: 'dontInvert' })?.data;
         }
         const destination = rawValue && toSafeHttpUrl(rawValue, environment.location.href);
-        if (destination) environment.location.assign(destination);
+        if (attempt === cameraAttempt && !cameraOverlay.hidden && destination) environment.location.assign(destination);
       } catch {
-        if (detector && !decoder) {
+        if (attempt === cameraAttempt && detector && !decoder) {
           detector = null;
           try {
             decoder = await loadQrDecoder(environment, document);
@@ -115,13 +117,17 @@
           }
         }
       }
-      if (!cameraOverlay.hidden) environment.requestAnimationFrame?.(scanFrames);
+      if (attempt === cameraAttempt && !cameraOverlay.hidden) environment.requestAnimationFrame?.(() => scanFrames(attempt));
     };
 
     cameraClose.addEventListener('click', closeCamera);
     scanButton.addEventListener('click', async () => {
+      if (scanButton.disabled) return;
       const attempt = ++cameraAttempt;
       cameraOverlay.hidden = false;
+      scanButton.disabled = true;
+      scanButton.textContent = 'Opening camera…';
+      cameraClose.focus();
       if (!browserNavigator.mediaDevices?.getUserMedia) {
         cameraStatus.textContent = 'Camera access is not available in this browser.';
         return;
@@ -138,12 +144,12 @@
         await cameraPreview.play();
         decoder = detector ? null : await loadQrDecoder(environment, document);
         cameraStatus.textContent = 'Point your camera at the next QR code.';
-        scanFrames();
+        scanFrames(attempt);
       } catch {
-        cameraStatus.textContent = stream ? 'QR scanning could not start. Please close and try again.' : 'Please allow camera access to scan a QR code.';
+        if (attempt === cameraAttempt) cameraStatus.textContent = stream ? 'QR scanning could not start. Please close and try again.' : 'Please allow camera access to scan a QR code.';
       }
     });
-    environment.addEventListener?.('pagehide', closeCamera, { once: true });
+    environment.addEventListener?.('pagehide', closeCamera);
   }
 
   return { addQrScanner, toSafeHttpUrl };
