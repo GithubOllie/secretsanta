@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { frame } = require('../sequence.js');
+const { frame } = require('../src/sequence.js');
 
 test('folder search and result precede counting exactly 891 photos and starting upload', () => {
   assert.deepEqual(frame(0), { phase: 'folders', photos: 0, upload: 0 });
