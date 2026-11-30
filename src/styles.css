@@ -8,7 +8,7 @@ body{margin:0;min-width:280px;min-height:100svh;min-height:100dvh;overflow-x:hid
 .snow{position:absolute;inset:-50px 0;background-image:radial-gradient(circle,#f7edda70 1px,transparent 1.5px),radial-gradient(circle,#f7edda40 .8px,transparent 1.3px),radial-gradient(circle,#f7edda35 1.4px,transparent 2px);background-size:173px 239px,257px 193px,349px 307px;background-position:23px 29px,70px 130px,150px 83px;opacity:.45;animation:snowfall 24s linear infinite}
 main{position:relative;display:grid;place-items:center;min-height:100svh;min-height:100dvh;padding:max(24px,env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left))}
 .content{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;width:100%;min-width:0}
-.hunt-title{margin:0;font:500 clamp(18px,5vw,30px)/1.4 'Segoe UI',Arial,sans-serif;text-align:center;white-space:nowrap;letter-spacing:.1px;text-shadow:0 2px 20px #0005}
+.hunt-title{margin:0;font:500 clamp(22px,6vw,32px)/1.4 'Segoe UI',Arial,sans-serif;text-align:center;letter-spacing:.1px;text-shadow:0 2px 20px #0005}
 .clue-label{margin:0;font:500 clamp(16px,4.5vw,22px)/1.4 'Segoe UI',Arial,sans-serif;text-align:center;color:#e5ca97}
 .clue-page{width:100%;max-width:36rem;text-align:center;color:#f7edda;font:400 clamp(17px,4.6vw,25px)/1.7 'Segoe UI',Arial,sans-serif;text-shadow:0 2px 20px #0006}
 .clue-page .hunt-title{margin-bottom:24px}
@@ -23,23 +23,23 @@ audio.clue-content{display:block;width:min(100%,360px);max-width:100%}
 .clue-label{font-size:clamp(20px,5vw,26px)}
 .clue-page{font-size:clamp(22px,6vw,30px)}
 .reveal-actions{display:flex;flex-direction:column;align-items:center;gap:20px;width:100%}
-#joke-line{margin:0;max-width:32rem;white-space:normal;text-align:center;font:400 clamp(14px,3.7vw,18px)/1.6 'Segoe UI',Arial,sans-serif;text-shadow:0 2px 16px #0008}
+#joke-line{margin:0;max-width:32rem;white-space:normal;text-align:center;font:400 clamp(19px,4.8vw,22px)/1.5 'Segoe UI',Arial,sans-serif;text-shadow:0 2px 16px #0008}
 .content[data-state="complete"] .reveal-actions{position:absolute;top:calc(100% + 24px);animation:reveal-in 2.8s ease both}
 @keyframes reveal-in{from{opacity:0}to{opacity:1}}
 button{appearance:none;min-height:58px;min-width:190px;max-width:100%;padding:17px 32px;border:1px solid #d8b77d;border-radius:999px;background:linear-gradient(155deg,#b74542,#8c292d);box-shadow:0 8px 35px #0003,inset 0 1px #f4ccab26;color:#fff3dc;font:500 17px/1.3 'Segoe UI',Arial,sans-serif;letter-spacing:.3px;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:background .15s,transform .15s,box-shadow .15s}
 button:hover{background:linear-gradient(155deg,#c65049,#9a3032);box-shadow:0 10px 40px #0004,inset 0 1px #f4ccab26}
 button:active{transform:scale(.97)}
 button:focus-visible{outline:3px solid #f2d9a4;outline-offset:6px}
-.content[data-state="complete"] #reveal-button{width:min(100%,360px);padding:15px 22px;white-space:normal;font-size:15px;line-height:1.5}
+.content[data-state="complete"] #reveal-button{width:min(100%,360px);padding:15px 22px;white-space:normal;font-size:18px;line-height:1.4}
 #qr-scanner-host{width:100%;text-align:center}
 .scan-qr{margin-top:8px}
 .camera-overlay{position:fixed;inset:0;z-index:10;display:grid;align-content:center;justify-items:center;padding:24px;background:#030e0a}
 .camera-preview{display:block;width:min(100%,640px);max-height:80dvh;border:3px solid #d8b77d;border-radius:20px;background:#000}
 .camera-close{position:absolute;top:18px;right:20px;min-width:48px;min-height:48px;padding:0;border:2px solid #fff;border-radius:50%;background:#000a;font-size:30px;line-height:1}
 .camera-status{min-height:1.5em;margin:14px 0 0;text-align:center;font-weight:600}
-#status-line,.fallback{margin:0;max-width:100%;white-space:nowrap;text-align:center;font:400 clamp(12px,3.6vw,20px)/1.5 Consolas,'Courier New',monospace;letter-spacing:-.3px;font-variant-numeric:tabular-nums;text-shadow:0 2px 16px #0008;outline:none}
+#status-line,.fallback{margin:0;max-width:100%;white-space:normal;overflow-wrap:anywhere;text-align:center;font:400 clamp(20px,5.5vw,26px)/1.4 Consolas,'Courier New',monospace;letter-spacing:-.3px;font-variant-numeric:tabular-nums;text-shadow:0 2px 16px #0008;outline:none}
 #status-line[data-phase="reveal"],#status-line[data-phase="clue"]{font-family:'Segoe UI',Arial,sans-serif;font-size:clamp(13px,3.7vw,22px);letter-spacing:0}
-#scan-file{position:absolute;top:calc(100% + 14px);width:100%;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center;font:400 clamp(11px,3vw,15px)/1.5 Consolas,'Courier New',monospace;letter-spacing:.1px;font-variant-numeric:tabular-nums;color:#cbbb96;text-shadow:0 2px 16px #0008}
+#scan-file{position:absolute;top:calc(100% + 14px);width:100%;margin:0;white-space:normal;overflow-wrap:anywhere;text-align:center;font:400 clamp(16px,4.2vw,19px)/1.4 Consolas,'Courier New',monospace;letter-spacing:.1px;font-variant-numeric:tabular-nums;color:#cbbb96;text-shadow:0 2px 16px #0008}
 #upload-bar{appearance:none;-webkit-appearance:none;display:block;width:min(260px,80vw);height:12px;border:1px solid #b99c63;border-radius:999px;overflow:hidden;background:#061b15;box-shadow:0 3px 16px #0003;color:#e1c58e}
 #upload-bar::-webkit-progress-bar{background:#061b15;border-radius:999px}
 #upload-bar::-webkit-progress-value{background:linear-gradient(90deg,#a88750,#efd7a1);border-radius:999px}

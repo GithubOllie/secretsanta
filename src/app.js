@@ -121,6 +121,7 @@
   button.addEventListener('click', () => {
     if (awaitingClue) {
       awaitingClue = false;
+      uploadBar.hidden = true;
       actions.hidden = true;
       joke.hidden = true;
       button.hidden = true;
