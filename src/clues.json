@@ -1,0 +1,5 @@
+{
+  "clue1": { "type": "text", "content": "Use Me Go!" },
+  "clue2": { "type": "sound", "content": "https://raw.githubusercontent.com/mdn/webaudio-examples/main/audio-analyser/viper.mp3" },
+  "clue3": { "type": "image", "content": "https://raw.githubusercontent.com/github/explore/main/topics/javascript/javascript.png", "alt": "A yellow JavaScript logo" }
+}

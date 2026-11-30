@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="styles.css">
   <script defer src="sequence.js"></script>
   <script defer src="qr-scanner.js"></script>
+  <script defer src="clue-content.js"></script>
   <script defer src="app.js"></script>
 </head>
 <body>
@@ -53,6 +54,7 @@
       <h1 id="home-title" class="hunt-title">Secret Santa Treasure Hunt</h1>
       <h2 id="clue-label" class="clue-label" hidden>Clue 1:</h2>
       <p id="status-line" hidden tabindex="-1" aria-live="off"></p>
+      <div id="clue-content" hidden><p class="clue-content">Use Me Go!</p></div>
       <p id="scan-file" hidden aria-hidden="true"></p>
       <progress id="upload-bar" value="0" max="100" aria-label="Photo upload progress" hidden></progress>
       <div id="qr-scanner-host" hidden></div>

@@ -1,7 +1,7 @@
 # Secret Santa Treasure Hunty
 
 
-Open `index.html` in a browser. No installation or build is needed.
+Serve `src` over HTTP or HTTPS (for example, run `python3 -m http.server 8000` inside `src`). No installation or build is needed. Opening files directly may prevent the browser from loading the JSON configuration.
 
 The phone-first page displays **Secret Santa Treasure Hunt** above **Reveal clue** on a Christmas background. Tapping hides the title and button and displays one status line at a time:
 
@@ -15,7 +15,7 @@ The phone-first page displays **Secret Santa Treasure Hunt** above **Reveal clue
 - The full bar remains visible with “✅ 891 photos uploaded”. After a two-second pause following the twelve-second introduction, “A Christmas joke - your photos have definitely not been uploaded to a secret location.” and the “Stop Messing About and Just Give Me The Clue” button fade in together over 2.8 seconds below the completed bar. Reduced-motion settings disable the fade. The joke and button remain until tapped. The longer message and button label wrap on phones.
 - The first treasure-hunt clue, **Use Me Go!**, only after tapping that button.
 
-The design stays minimal. All artwork is inline SVG/CSS. No photos are accessed and no data is uploaded. No external resources are loaded. The optional **Scan QR** control requests camera access only after it is tapped, so participants can scan the next printed clue code.
+The design stays minimal. No photos are accessed and no data is uploaded. Configured media can load from external sites. The optional **Scan QR** control requests camera access only after it is tapped, so participants can scan the next printed clue code.
 
 Device detection uses browser-provided identifiers, including platform hints when available. It identifies a general family such as iPhone, iPad, Android device, Windows PC or Mac; it does not claim an exact model. iPads using desktop identification are recognised using the Mac platform plus multitouch signal. Identification is best effort: spoofed identifiers, desktop mode and privacy settings can affect it. Unknown identifiers display “Device detected” instead of a guessed family. The label is used locally and is not stored or sent anywhere.
 
@@ -23,13 +23,13 @@ During the photo scan, one invented filename changes rapidly beneath the counter
 
 ## Set the clue
 
-Edit `CLUE` near the top of `app.js` to change the first clue, currently “Use Me Go!”.
+Edit `src/clues.json` to change any clue. Each `clue1`, `clue2`, or `clue3` entry has a `type` of `text`, `sound`, or `image`, and a `content` string containing text or a media URL. Image entries can also set `alt` for a description. Relative media paths are supported. Clue 2 and clue 3 currently use example audio and an image; replace them with your own when ready. If the configuration cannot be loaded, the original text remains as a fallback.
 
 Each clue screen displays the title **Secret Santa Treasure Hunt** above its number (**Clue 1:**, **Clue 2:**, etc.) and clue text.
 
 ## Additional clue pages
 
-Open `chjsutrktx.html` directly for clue two:
+The original fallback for clue two is:
 
 > Pink flamingo club
 >
@@ -45,7 +45,7 @@ After Clue 1 is revealed, and at the bottom of each direct clue page, tap **Scan
 
 Phone browsers require a trusted HTTPS address before they allow camera access. A local `python3 -m http.server` is useful for checking the pages but cannot test camera scanning on a phone.
 
-Open `pstjkbrolb.html` directly for **Clue 3:**
+The original fallback for **Clue 3** is:
 
 > It's not fair, I'm full of beans and not air,
 >
@@ -59,10 +59,10 @@ Local testing does not need a public URL. QR-code artwork and public links are d
 
 ## Image and audio clues
 
-Clue pages can include local image and audio files, uploaded alongside the HTML when hosted. Use responsive images with descriptive alt text and audio with visible play/pause controls. No automatic audio playback is needed; visitors tap Play on their phone. No media files have been supplied yet, so no image or audio clues or empty players have been added.
+Clue pages support local or remote images and audio. Images scale to the screen and audio has visible play/pause controls; visitors tap Play to start it.
 
 ## Hosting
 
-Upload `index.html`, `styles.css`, `sequence.js`, `app.js` and the additional clue HTML files together to any static host. This website has not been published.
+Upload the entire `src` directory, including `clues.json` and `vendor`, to a static host.
 
 The existing timeline checks can be run with `node --test tests/sequence.test.cjs`. The former console controller tests were removed because that interface no longer exists. Visual browser verification is unavailable due to the local-file URL policy.

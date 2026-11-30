@@ -1,7 +1,5 @@
 (() => {
   'use strict';
-  // First clue, revealed only after the participant presses the clue button.
-  const CLUE = 'Use Me Go!';
   const UPLOAD_COMPLETE = '✅ 891 photos uploaded';
   const CLUE_BUTTON_LABEL = 'Stop Messing About and Just Give Me The Clue';
   const button = document.getElementById('reveal-button');
@@ -131,10 +129,15 @@
       content.dataset.state = 'clue';
       title.hidden = false;
       clueLabel.hidden = false;
-      show(CLUE, 'clue', `Secret Santa Treasure Hunt. Clue 1: ${CLUE}`);
+      line.hidden = true;
+      const clueContent = document.getElementById('clue-content');
+      clueContent.hidden = false;
+      window.showClue(clueContent, 'clue1');
+      announcement.textContent = 'Secret Santa Treasure Hunt. Clue 1.';
       qrScannerHost.hidden = false;
       window.addQrScanner(qrScannerHost);
-      line.focus({ preventScroll: true });
+      clueLabel.setAttribute('tabindex', '-1');
+      clueLabel.focus({ preventScroll: true });
       return;
     }
     if (started) return;

@@ -17,6 +17,11 @@ main{position:relative;display:grid;place-items:center;min-height:100svh;min-hei
 .clue-page p:first-of-type{font-weight:600;margin-bottom:1.5em}
 .clue-page p:last-child{margin-bottom:0}
 .clue-page .clue-poem{font-weight:400;line-height:1.9;margin:0}
+.clue-content{font:400 clamp(22px,6vw,30px)/1.6 'Segoe UI',Arial,sans-serif;white-space:pre-wrap;overflow-wrap:anywhere;text-align:center;margin:0 auto}
+img.clue-content{display:block;max-width:100%;max-height:60vh;object-fit:contain}
+audio.clue-content{display:block;width:min(100%,360px);max-width:100%}
+.clue-label{font-size:clamp(20px,5vw,26px)}
+.clue-page{font-size:clamp(22px,6vw,30px)}
 .reveal-actions{display:flex;flex-direction:column;align-items:center;gap:20px;width:100%}
 #joke-line{margin:0;max-width:32rem;white-space:normal;text-align:center;font:400 clamp(14px,3.7vw,18px)/1.6 'Segoe UI',Arial,sans-serif;text-shadow:0 2px 16px #0008}
 .content[data-state="complete"] .reveal-actions{position:absolute;top:calc(100% + 24px);animation:reveal-in 2.8s ease both}
