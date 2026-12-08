@@ -1,10 +1,10 @@
 {
   "clue1": { "type": "text", "content": "Use Me Go!" },
   "clue2": { "type": "sound", "content": "https://raw.githubusercontent.com/mdn/webaudio-examples/main/audio-analyser/viper.mp3" },
-  "clue3": { "type": "image", "content": "https://raw.githubusercontent.com/github/explore/main/topics/javascript/javascript.png", "alt": "A yellow JavaScript logo" },
+  "clue3": { "type": "image", "content": "PictureClue.jpg", "alt": "Picture clue" },
   "clue4": { "type": "text", "content": "Number of Optix employees multipled by three." },
   "clue5": { "type": "text", "content": "It's not fair, I'm full of beans and not air, I should be kicked, not used for a sit, I've been sent to the corner, though I've done nothing wrong, Look beneath me to carry on." },
-  "clue6": { "type": "text", "content": "Clue coming soon." },
+  "clue6": { "type": "image", "content": "PictureClue2.jpg", "alt": "Picture clue" },
   "clue7": { "type": "text", "content": "You'll need a full team for this clue: Paul Johnson, Oli Whitehead, Ollie McNally, Leah Rodgers, Tom Kenny, Abbie Jones, Becca Lawton, Lee Atkinson, Ell Stratford" },
   "clue8": { "type": "text", "content": "Clue coming soon." },
   "clue9": { "type": "text", "content": "Clue coming soon." },
