@@ -41,7 +41,7 @@ Additional pages use independently generated, random ten-letter filenames. The h
 
 ## Scan the next clue
 
-After Clue 1 is revealed, and at the bottom of each direct clue page, tap **Scan QR** to open the phone camera. Each printed QR code must contain the full HTTPS address of the next clue, for example `https://YOUR-HUNT-ADDRESS/chjsutrktx.html`. The scanner accepts only HTTP(S) addresses.
+After Clue 1 is revealed, and at the bottom of each subsequent clue except the final one, tap **Scan QR** to open the phone camera. Each printed QR code must contain the full HTTPS address of the next clue, for example `https://YOUR-HUNT-ADDRESS/chjsutrktx.html`. The scanner accepts only HTTP(S) addresses.
 
 Phone browsers require a trusted HTTPS address before they allow camera access. A local `python3 -m http.server` is useful for checking the pages but cannot test camera scanning on a phone.
 
