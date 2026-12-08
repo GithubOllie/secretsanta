@@ -30,8 +30,9 @@
     "content": "You'll need a full team for this clue:\nPaul Johnson, Oli Whitehead, Ollie McNally, Leah Rodgers.\nTom Kenny, Abbie Jones, Becca Lawton, Lee Atkinson, Ell Stratford"
   },
   "clue8": {
-    "type": "text",
-    "content": "Clue coming soon."
+    "type": "image",
+    "content": "PictureClue3.png",
+    "alt": "Picture clue"
   },
   "clue9": {
     "type": "text",
