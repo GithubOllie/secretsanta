@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b241d">
+  <meta name="description" content="Your next Secret Santa treasure hunt clue.">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <title>Secret Santa Treasure Hunt</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='8' y='22' width='48' height='36' rx='5' fill='%23b33d3d'/%3E%3Cpath d='M32 22v36M8 33h48' stroke='%23efd4a0' stroke-width='7'/%3E%3Cpath d='M32 22C7 22 17 0 28 15L32 22C57 22 47 0 36 15Z' fill='none' stroke='%23efd4a0' stroke-width='5'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="qr-scanner.js"></script>
+  <script defer src="clue-content.js"></script>
+  <script defer src="clue-page.js"></script>
+</head>
+<body>
+  <div class="christmas-background" aria-hidden="true">
+    <svg class="decorations" viewBox="0 0 900 1200" preserveAspectRatio="xMidYMid slice" fill="none">
+      <defs>
+        <radialGradient id="red"><stop stop-color="#c76555" offset="0"/><stop stop-color="#962b30" offset=".65"/><stop stop-color="#541a22" offset="1"/></radialGradient>
+        <radialGradient id="gold"><stop stop-color="#f2d99b"/><stop stop-color="#b28b48" offset=".6"/><stop stop-color="#66502a" offset="1"/></radialGradient>
+        <g id="sprig" stroke-linecap="round">
+          <path d="M0 0L180 15" stroke="#567348" stroke-width="3"/>
+          <path d="M20 2L3 -22M20 2L1 25M38 3L19 -29M38 3L13 34M55 5L36 -31M55 5L31 40M73 6L56 -30M73 6L49 43M91 8L77 -27M91 8L68 43M109 9L98 -22M109 9L87 41M127 11L118 -17M127 11L109 38M145 12L139 -10M145 12L132 33M161 14L157 -4M161 14L151 28" stroke="#315c42" stroke-width="3"/>
+          <path d="M29 3L7 -11M29 3L6 17M47 4L25 -15M47 4L22 25M65 5L45 -17M65 5L39 29M83 7L64 -17M83 7L58 32M101 9L85 -16M101 9L78 32M119 10L105 -11M119 10L99 31M137 12L128 -7M137 12L120 29M155 13L149 0M155 13L144 26" stroke="#4b7651" stroke-width="1.8"/>
+        </g>
+        <filter id="glow" x="-200%" y="-200%" width="500%" height="500%"><feGaussianBlur stdDeviation="5"/></filter>
+      </defs>
+      <g opacity=".85">
+        <use href="#sprig" transform="translate(190 10) rotate(161) scale(1.8)"/>
+        <use href="#sprig" transform="translate(75 -10) rotate(67) scale(1.7)"/>
+        <use href="#sprig" transform="translate(13 175) rotate(-45) scale(1.5)"/>
+        <use href="#sprig" transform="translate(740 0) rotate(16) scale(1.7)"/>
+        <use href="#sprig" transform="translate(850 0) rotate(108) scale(1.5)"/>
+        <use href="#sprig" transform="translate(900 170) rotate(216) scale(1.4)"/>
+        <use href="#sprig" transform="translate(0 1070) rotate(47) scale(1.8)"/>
+        <use href="#sprig" transform="translate(170 1200) rotate(191) scale(1.5)"/>
+        <use href="#sprig" transform="translate(900 1050) rotate(136) scale(1.7)"/>
+        <use href="#sprig" transform="translate(760 1210) rotate(-8) scale(1.6)"/>
+      </g>
+      <path d="M-60 75Q450 255 960 55" stroke="#9a8143" stroke-width="1.5" opacity=".5"/>
+      <g fill="#efcc84" opacity=".5" filter="url(#glow)"><circle cx="92" cy="120" r="9"/><circle cx="243" cy="154" r="9"/><circle cx="409" cy="166" r="9"/><circle cx="575" cy="153" r="9"/><circle cx="738" cy="121" r="9"/><circle cx="869" cy="85" r="9"/></g>
+      <g fill="#f4d99a"><circle cx="92" cy="120" r="3"/><circle cx="243" cy="154" r="3"/><circle cx="409" cy="166" r="3"/><circle cx="575" cy="153" r="3"/><circle cx="738" cy="121" r="3"/><circle cx="869" cy="85" r="3"/></g>
+      <path d="M157 0V201M763 0V270M675 0V106" stroke="#b69c62" stroke-width="1" opacity=".6"/>
+      <rect x="151" y="197" width="12" height="10" rx="2" fill="#bc9d59"/><circle cx="157" cy="235" r="32" fill="url(#red)"/><path d="M143 211Q130 223 135 239" stroke="#e3a28c" stroke-width="3" opacity=".35" stroke-linecap="round"/>
+      <rect x="757" y="266" width="12" height="10" rx="2" fill="#bc9d59"/><circle cx="763" cy="306" r="35" fill="url(#gold)"/><path d="M738 302Q762 314 788 302M739 313Q762 326 787 313" stroke="#f1d395" opacity=".35"/>
+      <rect x="670" y="102" width="10" height="8" rx="2" fill="#bc9d59"/><circle cx="675" cy="130" r="23" fill="url(#red)"/>
+      <g fill="#b83e3c"><circle cx="66" cy="95" r="7"/><circle cx="81" cy="101" r="6"/><circle cx="70" cy="110" r="6"/><circle cx="833" cy="1122" r="7"/><circle cx="847" cy="1116" r="6"/><circle cx="846" cy="1131" r="6"/></g>
+    </svg>
+    <div class="snow"></div>
+  </div>
+  <main aria-label="Treasure hunt clue">
+    <section class="clue-page">
+      <h1 class="hunt-title">Secret Santa Treasure Hunt</h1>
+      <h2 class="clue-label">Clue 4:</h2>
+      <div id="clue-content"><p>Clue coming soon.</p></div>
+    </section>
+  </main>
+</body>
+</html>

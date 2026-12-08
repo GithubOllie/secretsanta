@@ -23,7 +23,7 @@ During the photo scan, one invented filename changes rapidly beneath the counter
 
 ## Set the clue
 
-Edit `src/clues.json` to change any clue. Each `clue1`, `clue2`, or `clue3` entry has a `type` of `text`, `sound`, or `image`, and a `content` string containing text or a media URL. Image entries can also set `alt` for a description. Relative media paths are supported. Clue 2 and clue 3 currently use example audio and an image; replace them with your own when ready. If the configuration cannot be loaded, the original text remains as a fallback.
+Edit `src/clues.json` to change any clue. Each entry from `clue1` through `clue10` has a `type` of `text`, `sound`, or `image`, and a `content` string containing text or a media URL. Image entries can also set `alt` for a description. Relative media paths are supported. Clue 2 and clue 3 currently use example audio and an image; replace them with your own when ready. Clues 4–10 show placeholders until configured. If the configuration cannot be loaded, the page's fallback text is shown. Keep the page filenames unchanged after making QR codes. Open `test.html` to access all ten pages without scanning.
 
 Each clue screen displays the title **Secret Santa Treasure Hunt** above its number (**Clue 1:**, **Clue 2:**, etc.) and clue text.
 
