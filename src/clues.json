@@ -17,13 +17,14 @@
   },
   "clue4": {
     "type": "text",
-    "content": "Number of Optix employees multipled by three.",
+    "content": "Number of Optix employees multiplied by three.",
     "hint": null
   },
   "clue5": {
-    "type": "text",
-    "content": "It's not fair, I'm full of beans and not air, I should be kicked, not used for a sit, I've been sent to the corner, though I've done nothing wrong, Look beneath me to carry on.",
-    "hint": null
+    "type": "image",
+    "content": "PictureClue4.jpg",
+    "alt": "Picture clue",
+    "hint": "Look underneath me"
   },
   "clue6": {
     "type": "image",
