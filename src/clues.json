@@ -6,7 +6,7 @@
   },
   "clue2": {
     "type": "sound",
-    "content": "https://raw.githubusercontent.com/mdn/webaudio-examples/main/audio-analyser/viper.mp3",
+    "content": "SoundClue.mp3",
     "hint": null
   },
   "clue3": {
