@@ -15,7 +15,7 @@ The phone-first page displays **Secret Santa Treasure Hunt** above **Reveal clue
 - The full bar remains visible with “✅ 891 photos uploaded”. After a two-second pause following the twelve-second introduction, “A Christmas joke - your photos have definitely not been uploaded to a secret location.” and the “Stop Messing About and Just Give Me The Clue” button fade in together over 2.8 seconds below the completed bar. Reduced-motion settings disable the fade. The joke and button remain until tapped. The longer message and button label wrap on phones.
 - The first treasure-hunt clue, **Use Me Go!**, only after tapping that button.
 
-The design stays minimal. No photos are accessed and no data is uploaded. Configured media can load from external sites. The optional **Scan QR** control requests camera access only after it is tapped, so participants can scan the next printed clue code.
+The design stays minimal. No photos are accessed and no data is uploaded. Configured media can load from external sites.
 
 Device detection uses browser-provided identifiers, including platform hints when available. It identifies a general family such as iPhone, iPad, Android device, Windows PC or Mac; it does not claim an exact model. iPads using desktop identification are recognised using the Mac platform plus multitouch signal. Identification is best effort: spoofed identifiers, desktop mode and privacy settings can affect it. Unknown identifiers display “Device detected” instead of a guessed family. The label is used locally and is not stored or sent anywhere.
 
@@ -41,9 +41,9 @@ Additional pages use independently generated, random ten-letter filenames. The h
 
 ## Scan the next clue
 
-After Clue 1 is revealed, and at the bottom of each subsequent clue except the final one, tap **Scan QR** to open the phone camera. Each printed QR code must contain the full HTTPS address of the next clue, for example `https://YOUR-HUNT-ADDRESS/chjsutrktx.html`. The scanner accepts only HTTP(S) addresses.
+Use the phone's camera or QR-scanning app to open each next clue. Each printed QR code must contain the full HTTPS address of its clue, for example `https://YOUR-HUNT-ADDRESS/chjsutrktx.html`.
 
-Phone browsers require a trusted HTTPS address before they allow camera access. A local `python3 -m http.server` is useful for checking the pages but cannot test camera scanning on a phone.
+Each clue may include a `hint` string in `clues.json`; set it to `null` to hide the hint. Clue 9 includes an example hint.
 
 The original fallback for **Clue 3** is:
 

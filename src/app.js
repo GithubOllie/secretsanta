@@ -12,7 +12,6 @@
   const content = document.getElementById('content');
   const actions = document.getElementById('reveal-actions');
   const joke = document.getElementById('joke-line');
-  const qrScannerHost = document.getElementById('qr-scanner-host');
   let started = false;
   let awaitingClue = false;
   let startTime = 0;
@@ -135,8 +134,6 @@
       clueContent.hidden = false;
       window.showClue(clueContent, 'clue1');
       announcement.textContent = 'Secret Santa Treasure Hunt. Clue 1.';
-      qrScannerHost.hidden = false;
-      window.addQrScanner(qrScannerHost);
       clueLabel.setAttribute('tabindex', '-1');
       clueLabel.focus({ preventScroll: true });
       return;

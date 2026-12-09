@@ -108,12 +108,10 @@ test('does not navigate or leak a stream when an active scan is closed', async (
   assert.equal(button.focused, true);
 });
 
-test('every clue page loads the shared scanner, with the homepage host initially hidden', () => {
+test('clue pages do not load the scanner', () => {
   const source = resolve(__dirname, '..', 'src');
-  for (const filename of ['index.html', 'chjsutrktx.html', 'pstjkbrolb.html']) {
+  for (const filename of ['index.html', 'chjsutrktx.html', 'pstjkbrolb.html', 'wqxvbnrjta.html', 'zpfkydmhsu.html', 'nvrqetxjbp.html', 'gktsmwqzha.html', 'yhdpnfvcxr.html', 'bqjzswktme.html', 'xrhmvpgdqn.html']) {
     const html = readFileSync(resolve(source, filename), 'utf8');
-    assert.match(html, /qr-scanner\.js/);
+    assert.doesNotMatch(html, /qr-scanner\.js/);
   }
-  const home = readFileSync(resolve(source, 'index.html'), 'utf8');
-  assert.match(home, /id="qr-scanner-host" hidden/);
 });

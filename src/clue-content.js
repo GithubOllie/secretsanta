@@ -19,7 +19,14 @@
         else { element.controls = true; element.preload = 'none'; }
       } else throw new Error('Unknown clue type');
       element.className = 'clue-content';
-      container.replaceChildren(element);
+      if (typeof clue.hint === 'string' && clue.hint.trim()) {
+        const hint = document.createElement('p');
+        hint.className = 'clue-hint';
+        hint.textContent = `Hint: ${clue.hint}`;
+        container.replaceChildren(element, hint);
+      } else {
+        container.replaceChildren(element);
+      }
     } catch (error) {
       console.error('Could not load clue configuration:', error);
     }

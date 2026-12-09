@@ -1,45 +1,55 @@
 {
   "clue1": {
     "type": "text",
-    "content": "Use Me Go!"
+    "content": "Use Me Go!",
+    "hint": null
   },
   "clue2": {
     "type": "sound",
-    "content": "https://raw.githubusercontent.com/mdn/webaudio-examples/main/audio-analyser/viper.mp3"
+    "content": "https://raw.githubusercontent.com/mdn/webaudio-examples/main/audio-analyser/viper.mp3",
+    "hint": null
   },
   "clue3": {
     "type": "image",
     "content": "PictureClue.jpg",
-    "alt": "Picture clue"
+    "alt": "Picture clue",
+    "hint": null
   },
   "clue4": {
     "type": "text",
-    "content": "Number of Optix employees multipled by three."
+    "content": "Number of Optix employees multipled by three.",
+    "hint": null
   },
   "clue5": {
     "type": "text",
-    "content": "It's not fair, I'm full of beans and not air, I should be kicked, not used for a sit, I've been sent to the corner, though I've done nothing wrong, Look beneath me to carry on."
+    "content": "It's not fair, I'm full of beans and not air, I should be kicked, not used for a sit, I've been sent to the corner, though I've done nothing wrong, Look beneath me to carry on.",
+    "hint": null
   },
   "clue6": {
     "type": "image",
     "content": "PictureClue2.jpg",
-    "alt": "Picture clue"
+    "alt": "Picture clue",
+    "hint": null
   },
   "clue7": {
     "type": "text",
-    "content": "You'll need a full team for this clue:\nPaul Johnson, Oli Whitehead, Ollie McNally, Leah Rodgers.\nTom Kenny, Abbie Jones, Becca Lawton, Lee Atkinson, Ell Stratford"
+    "content": "You'll need a full team for this clue:\nPaul Johnson, Oli Whitehead, Ollie McNally, Leah Rodgers.\nTom Kenny, Abbie Jones, Becca Lawton, Lee Atkinson, Ell Stratford",
+    "hint": null
   },
   "clue8": {
     "type": "image",
     "content": "PictureClue3.png",
-    "alt": "Picture clue"
+    "alt": "Picture clue",
+    "hint": null
   },
   "clue9": {
     "type": "text",
-    "content": "Clue coming soon."
+    "content": "Clue coming soon.",
+    "hint": "This is an example hint."
   },
   "clue10": {
     "type": "text",
-    "content": "Clue coming soon."
+    "content": "Clue coming soon.",
+    "hint": null
   }
 }
