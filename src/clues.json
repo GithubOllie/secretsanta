@@ -18,7 +18,7 @@
   "clue4": {
     "type": "text",
     "content": "Number of Optix employees multiplied by three.",
-    "hint": null
+    "hint": "according to sage"
   },
   "clue5": {
     "type": "image",
